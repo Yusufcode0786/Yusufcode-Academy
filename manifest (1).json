@@ -1,0 +1,11 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Yusufcode Academy",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "yusufcode",
+  "start_url": "/",
+  "theme_color": "#ffffff"
+}
