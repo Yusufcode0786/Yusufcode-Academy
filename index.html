@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yusufcode Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="mobile.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="auth-locked">
+    <!-- ================= FULL-SCREEN CHATGPT-STYLE LOGIN GATE (SILENT VIDEO BG) ================= -->
+    <div id="auth-gate-screen" class="auth-gate-screen">
+        <video id="auth-bg-video" class="auth-bg-video" autoplay muted loop playsinline preload="auto">
+            <source src="login_bg.mp4" type="video/mp4">
+        </video>
+        <div class="auth-bg-scrim"></div>
+
+        <div class="cgpt-gate-shell">
+            <!-- Top subtle status pill -->
+            <div class="cgpt-top-pill">
+                <span id="otp-mode-badge" class="cgpt-mode-dot">10 Courses • 1,850 Lessons</span>
+            </div>
+
+            <!-- Center Brand Emblem (like ChatGPT splash) -->
+            <div class="cgpt-center-brand">
+                <div class="cgpt-logo-mark" aria-hidden="true">
+                    <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                        <rect x="6" y="6" width="52" height="52" rx="16" stroke="#ffffff" stroke-width="4"/>
+                        <path d="M24 22L15 32L24 42" stroke="#4ade80" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M40 22L49 32L40 42" stroke="#4ade80" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M35 19L29 45" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1 class="cgpt-brand-title">Yusufcode Academy</h1>
+            </div>
+
+            <!-- Bottom Action Pills (Exact ChatGPT Style) -->
+            <div class="cgpt-bottom-actions">
+                <!-- 1. White Pill: Continue with last/saved account (auto-shown when a saved account exists) -->
+                <button type="button" id="cgpt-quick-account-btn" class="cgpt-pill-white" style="display:none;" onclick="quickContinueLastAccount()">
+                    <span class="cgpt-quick-av-wrap">
+                        <span id="cgpt-quick-av" class="cgpt-quick-av">Y</span>
+                        <span class="cgpt-mini-g">
+                            <svg width="13" height="13" viewBox="0 0 48 48">
+                                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                            </svg>
+                        </span>
+                    </span>
+                    <span class="cgpt-quick-text">
+                        <strong>Continue with this account</strong>
+                        <span id="cgpt-quick-email">user@gmail.com</span>
+                    </span>
+                </button>
+
+                <!-- 2. Dark Outlined Pill: Continue with Google -->
+                <button type="button" id="google-signin-btn" class="cgpt-pill-dark" onclick="startGoogleSignIn()">
+                    <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                </button>
+                <div id="gsi-button-slot" style="display:none;justify-content:center;"></div>
+
+                <!-- 3. Dark Outlined Pill: Log in another way (Email OTP / Setup / Backup) -->
+                <button type="button" class="cgpt-pill-dark" onclick="openOtherLoginSheet()">
+                    <span>Log in another way</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 1: Exact Android Material Dark "Choose an account" Dialog -->
+    <div id="google-chooser-modal" class="g-modal-backdrop" style="display:none;" onclick="if(event.target===this) closeGoogleChooser()">
+        <div class="gms-chooser-card">
+            <div class="gms-app-icon">
+                <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+                    <path d="M24 20L12 32L24 44" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 20L52 32L40 44" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M35 16L29 48" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3 class="gms-title">Choose an account</h3>
+            <p class="gms-subtitle">to continue to Yusufcode Academy</p>
+
+            <div id="g-saved-accounts-list" class="gms-list"></div>
+
+            <button type="button" id="gms-add-toggle-btn" class="gms-add-row" onclick="toggleAddGoogleForm(true)">
+                <span class="gms-add-icon">👤+</span>
+                <span>Add another account</span>
+            </button>
+
+            <form id="gms-add-form" style="display:none;margin-top:14px;" onsubmit="submitLocalGoogleAccount(event)">
+                <div class="gms-field">
+                    <input type="text" id="g-local-name" placeholder="Full Name (e.g. MD Yusuf Ahmad)" required>
+                </div>
+                <div class="gms-field">
+                    <input type="email" id="g-local-email" placeholder="Gmail ID (e.g. name@gmail.com)" required>
+                </div>
+                <button type="submit" class="cgpt-pill-white" style="padding:12px;font-size:14.5px;justify-content:center;">Continue</button>
+                <button type="button" class="gms-cancel-link" onclick="toggleAddGoogleForm(false)">Back</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: "Log in another way" Bottom Sheet (Email ID + 6-Digit OTP, Backup, Live OAuth/EmailJS Setup) -->
+    <div id="other-login-modal" class="g-modal-backdrop" style="display:none;" onclick="if(event.target===this) closeOtherLoginSheet()">
+        <div class="gms-chooser-card" style="text-align:left;max-width:420px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h3 style="font-size:17px;font-weight:800;color:#fff;margin:0;">📧 Email ID + OTP Login</h3>
+                <button type="button" onclick="closeOtherLoginSheet()" style="background:none;border:none;color:#9aa0a6;font-size:24px;cursor:pointer;line-height:1;">×</button>
+            </div>
+
+            <p id="guest-mode-note" style="font-size:12.5px;color:#bdc1c6;margin-bottom:12px;line-height:1.45;">Email ID aur 6-digit OTP se Sign In ya Create Account karein.</p>
+
+            <div class="auth-tabs">
+                <button type="button" id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+                <button type="button" id="tab-signup" class="auth-tab" onclick="switchAuthTab('signup')">Create Account</button>
+            </div>
+
+            <div id="auth-status-msg" class="auth-status"></div>
+            <div id="demo-otp-banner" class="demo-otp-banner"></div>
+
+            <!-- Step 1: Enter Email (+ Name/Avatar on Sign Up) -->
+            <form id="otp-step-1" onsubmit="requestEmailOtp(event)">
+                <div id="signup-only-fields" style="display:none;">
+                    <div class="gms-field">
+                        <input type="text" id="auth-fullname" placeholder="Full Name (e.g. Yusuf Ahmad)">
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <span style="font-size:12px;color:#9aa0a6;font-weight:700;display:block;margin-bottom:6px;">Choose Avatar</span>
+                        <div id="avatar-picker" class="avatar-picker"></div>
+                    </div>
+                </div>
+                <div class="gms-field">
+                    <input type="email" id="auth-email" placeholder="Email ID (e.g. yusuf@gmail.com)" autocomplete="email" required>
+                </div>
+                <button type="submit" id="send-otp-btn" class="btn-next" style="width:100%;">📨 Email par OTP Bhejein</button>
+            </form>
+
+            <!-- Step 2: Enter 6-Digit OTP -->
+            <form id="otp-step-2" style="display:none;" onsubmit="verifyEmailOtp(event)">
+                <p id="otp-sent-to" style="font-size:13px;color:#e8eaed;font-weight:700;margin-bottom:10px;"></p>
+                <div class="gms-field">
+                    <input type="text" id="auth-otp-input" class="otp-input-box" inputmode="numeric" maxlength="6" placeholder="• • • • • •" autocomplete="one-time-code">
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12.5px;color:#bdc1c6;">
+                    <span id="otp-timer-text">OTP valid hai: 5:00</span>
+                    <button type="button" id="resend-otp-btn" class="otp-link-btn" style="color:#4ade80;" onclick="resendEmailOtp()">🔄 Resend OTP</button>
+                </div>
+                <button type="submit" id="verify-otp-btn" class="btn-next" style="width:100%;">🔓 OTP Verify & Sign In</button>
+                <button type="button" class="gms-cancel-link" onclick="resetOtpStep()">← Change Email</button>
+            </form>
+
+            <button type="button" class="cgpt-pill-dark" style="margin-top:12px;padding:11px;font-size:13.5px;" onclick="triggerImportBackup()">📥 Restore Account Backup (JSON)</button>
+
+            <details class="emailjs-setup" style="border-top-color:#3c4043;">
+                <summary style="color:#9aa0a6;">⚙️ Live Firebase, Google & Email OTP Setup</summary>
+                <p style="font-size:12px;color:#bdc1c6;line-height:1.45;margin:10px 0 6px;"><b>🔥 Firebase Auth + Cloud Firestore Sync (Free):</b></p>
+                <div class="gms-field"><input type="text" id="fb-api-key" placeholder="Firebase apiKey (AIzaSy...)"></div>
+                <div class="gms-field"><input type="text" id="fb-auth-domain" placeholder="authDomain (yourapp.firebaseapp.com)"></div>
+                <div class="gms-field"><input type="text" id="fb-project-id" placeholder="projectId (yourapp-id)"></div>
+                <div class="gms-field"><input type="text" id="fb-app-id" placeholder="appId (1:xxxx:web:xxxx)"></div>
+                <div class="prof-actions-grid" style="margin-bottom:12px;">
+                    <button type="button" class="btn-next" style="padding:9px;font-size:12.5px;" onclick="saveFirebaseSettings()">🔥 Connect Firebase</button>
+                    <button type="button" class="cgpt-pill-dark" style="padding:9px;font-size:12.5px;" onclick="clearFirebaseSettings()">Disconnect</button>
+                </div>
+                <p style="font-size:12px;color:#bdc1c6;line-height:1.45;margin:10px 0 6px;"><b>1. Live Google Sign-In (HTTPS/localhost):</b></p>
+                <div class="gms-field"><input type="text" id="google-client-id-input" placeholder="Google Web OAuth Client ID (.apps.googleusercontent.com)"></div>
+                <div class="prof-actions-grid" style="margin-bottom:12px;">
+                    <button type="button" class="btn-next" style="padding:9px;font-size:12.5px;" onclick="saveGoogleClientId()">💾 Save Google ID</button>
+                    <button type="button" class="cgpt-pill-dark" style="padding:9px;font-size:12.5px;" onclick="clearGoogleClientId()">Clear</button>
+                </div>
+                <p style="font-size:12px;color:#bdc1c6;line-height:1.45;margin:6px 0;"><b>2. Live Email OTP (EmailJS.com):</b></p>
+                <div class="gms-field"><input type="text" id="ejs-service-id" placeholder="Service ID (service_xxx)"></div>
+                <div class="gms-field"><input type="text" id="ejs-template-id" placeholder="Template ID (template_xxx)"></div>
+                <div class="gms-field"><input type="text" id="ejs-public-key" placeholder="Public Key"></div>
+                <div class="prof-actions-grid">
+                    <button type="button" class="btn-next" style="padding:9px;font-size:12.5px;" onclick="saveEmailJsSettings()">💾 Save EmailJS</button>
+                    <button type="button" class="cgpt-pill-dark" style="padding:9px;font-size:12.5px;" onclick="clearEmailJsSettings()">Demo Mode</button>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <div id="mySidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()">×</a>
+        <h3>📚 Courses</h3>
+        <a href="#" id="link-Python" class="active" onclick="selectCourse('Python')">🐍 Python</a>
+        <a href="#" id="link-C++" onclick="selectCourse('C++')">➕ C++</a>
+        <a href="#" id="link-C#" onclick="selectCourse('C#')">#️⃣ C#</a>
+        <a href="#" id="link-Java" onclick="selectCourse('Java')">☕ Java</a>
+        <a href="#" id="link-Kotlin" onclick="selectCourse('Kotlin')">🤖 Kotlin</a>
+        <a href="#" id="link-Linux OS" onclick="selectCourse('Linux OS')">🐧 Linux OS</a>
+        <a href="#" id="link-Shell Programming" onclick="selectCourse('Shell Programming')">💻 Shell Programming</a>
+        <a href="#" id="link-Termux & ADB" onclick="selectCourse('Termux & ADB')">📱 Termux & ADB</a>
+        <a href="#" id="link-Computer Networking" onclick="selectCourse('Computer Networking')">🌐 Computer Networking</a>
+        <a href="#" id="link-IP & Routers" onclick="selectCourse('IP & Routers')">🔌 IP, Ports & Routers</a>
+        <div class="settings">
+            <h4>⚙️ Settings</h4>
+            <label><input type="checkbox" id="dark-toggle" onchange="setTheme(this.checked)"> 🌙 Night mode</label>
+            <label for="lang-select">🌐 Language</label>
+            <select id="lang-select" onchange="setLanguage(this.value)">
+                <option value="hi">Hinglish (Roman)</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </div>
+    <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+    <!-- ================= SCREEN 1: HOME ================= -->
+    <div id="home-screen">
+        <div class="top-bar">
+            <span class="menu-icon" onclick="toggleMenu()">&#9776;</span> 
+            <h2 id="app-title">Yusufcode Academy</h2>
+            <button id="top-account-badge" class="top-account-badge" onclick="switchTab('account-screen')">👤 Sign In</button>
+        </div>
+        <div class="header">
+            <h1>Namaste! 👋</h1>
+            <p id="current-language">Chalo Python seekhte hain!</p>
+        </div>
+        <div id="home-gamified-strip" class="home-gamified-strip">
+            <span class="strip-pill" id="strip-streak">🔥 1d</span>
+            <span class="strip-pill" id="strip-xp">⚡ 50 XP</span>
+            <span class="strip-pill" id="strip-rank">🎯 Beginner</span>
+        </div>
+        <!-- Progress Card (Ab ye dynamic hai) -->
+        <div class="progress-card">
+            <div class="circle" id="home-progress-circle">0%</div>
+            <div class="progress-text" style="flex: 1;">
+                <h3 id="home-progress-text">0 / 200 Lessons Complete</h3>
+                <div class="progress-bar"><div class="progress-fill" id="home-progress-bar"></div></div>
+            </div>
+        </div>
+        <div class="section-title">🎓 Course Levels</div>
+        <div class="grid">
+            <div class="course-card basic" onclick="openLevel('Basic')"><h3>Basic</h3><p id="count-basic"></p></div>
+            <div class="course-card intermediate" onclick="openLevel('Intermediate')"><h3>Intermediate</h3><p id="count-intermediate"></p></div>
+            <div class="course-card advanced" onclick="openLevel('Advanced')"><h3>Advanced</h3><p id="count-advanced"></p></div>
+            <div class="course-card projects" onclick="openLevel('Projects')"><h3>Projects</h3><p id="count-projects"></p></div>
+        </div>
+    </div>
+
+    <!-- ================= SCREEN 2: LESSON LIST ================= -->
+    <div id="lesson-screen">
+        <div class="top-bar">
+            <span class="back-icon" onclick="switchTab('home-screen')">←</span>
+            <h2 id="lesson-screen-title">Python - Basic</h2>
+        </div>
+        <div class="lesson-list" id="lesson-list-container"></div>
+    </div>
+
+    <!-- ================= SCREEN 3: THEORY/CONTENT ================= -->
+    <div id="theory-screen">
+        <div class="top-bar">
+            <span class="back-icon" onclick="switchTab('lesson-screen')">←</span>
+            <h2 id="theory-title">Lesson 1</h2>
+        </div>
+        <div class="lesson-header">
+            <h2 id="theory-heading">Introduction</h2>
+            <span class="lesson-badge" id="theory-level-badge">Basic Level</span>
+        </div>
+        <div class="theory-box">
+            <h3>💡 Kya hai ye?</h3>
+            <p id="theory-text">Yahan padhai ka content aayega...</p>
+        </div>
+        <div class="theory-box">
+            <h3>&lt;/&gt; Example Code:</h3>
+            <div class="code-editor-box">
+                <div class="editor-top"><span id="file-name">main.py</span><span onclick="copyCode(this)" style="cursor:pointer">Copy</span></div>
+                <div class="editor-code" id="theory-code">print("Hello World!")</div>
+            </div>
+        </div>
+        <div class="theory-box" id="extra-box">
+            <h3>📤 Output:</h3><p id="theory-output" style="white-space:pre-wrap;font-family:monospace"></p>
+            <h3>🎯 Challenge:</h3><div id="task-list"></div>
+        </div>
+        <div class="action-buttons">
+            <button class="btn-run" id="practice-btn" onclick="practiceLesson()">🎯 Tasks ↓</button>
+            <button class="btn-next" onclick="goNext()">Next Lesson →</button>
+        </div>
+        <br><br>
+    </div>
+
+ <!-- ================= SCREEN 4: PRACTICE EDITOR ================= -->
+    <div id="practice-screen">
+        <div class="practice-header">
+            <h2><span id="practice-title">💻 Code Editor</span></h2>
+            <span style="font-size: 12px; color: #aaa;">Python 3</span>
+        </div>
+        <textarea id="code-editor" class="code-editor" spellcheck="false"># Yahan apna Python code likhein
+print("Namaste Duniya!")
+print("Mera naam Python Guru hai.")
+
+for i in range(3):
+    print("Loop number:", i)</textarea>
+        
+        <textarea id="stdin-box" rows="2" placeholder="Input (input() ke liye, har line mein ek value / one value per line)" style="width:100%;background:#1b1b1b;color:#ddd;border:none;border-top:1px solid #333;padding:8px 15px;font-family:monospace;font-size:14px;outline:none;resize:none"></textarea>
+        <div class="run-btn-bar">
+            <button id="run-btn" class="run-btn" onclick="runPythonCode()">▶ Run Code</button>
+        </div>
+
+        <div class="output-container">
+            <div class="output-header">Terminal Output:</div>
+            <pre id="terminal-output" class="terminal-output">Engine load ho raha hai...</pre>
+        </div>
+    </div>
+
+    <!-- ================= SCREEN 5: AI QUESTIONS ================= -->
+    <div id="questions-screen">
+        <div class="top-bar">
+            <h2>🤖 AI Sawaal Poochho</h2>
+        </div>
+
+        <!-- API Key Setup Area -->
+        <div id="api-setup-box" class="api-setup">
+            <h3 style="color: #333; margin-bottom: 10px;">Setup AI</h3>
+            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">AI se baat karne ke liye apna free Google Gemini API Key daalein. (Sirf ek baar daalna hai)</p>
+            <input type="password" id="gemini-api-key" placeholder="AIzaSy...">
+            <button onclick="saveApiKey()">Save Key & Start Chat</button>
+        </div>
+
+        <!-- Chat Area -->
+        <div id="chat-container" class="chat-container">
+            <div class="message ai">Namaste! Main aapka AI Coding Guru hoon. Aap mujhse kisi bhi programming language, code error ya concept ke baare mein pooch sakte hain. Bataiye, kya jaanna hai?</div>
+        </div>
+
+        <!-- Chat Input Area -->
+        <div id="chat-input-area" class="chat-input-area" style="display: none;">
+            <input type="text" id="user-question" placeholder="Apna sawaal likhein..." onkeypress="handleKeyPress(event)">
+            <button onclick="askAI()">Send</button>
+            <button onclick="removeApiKey()" title="API key hatayein">🔑</button>
+        </div>
+    </div>
+
+    <!-- ================= SCREEN 6: ACCOUNT & PROFILE ================= -->
+    <div id="account-screen">
+        <div class="top-bar">
+            <h2 id="account-screen-title">👤 Mera Account</h2>
+        </div>
+
+        <!-- Logged In / Profile View -->
+        <div id="account-profile-view" style="display:none;">
+            <div class="account-card">
+                <div class="profile-hero">
+                    <button type="button" id="prof-avatar" class="prof-avatar-btn" title="Tap to change avatar" onclick="cycleProfileAvatar()">🚀</button>
+                    <div class="prof-meta">
+                        <h3 id="prof-name">Learner</h3>
+                        <p id="prof-username">@user</p>
+                        <span id="prof-rank" class="prof-rank-pill">🎯 Beginner</span>
+                    </div>
+                </div>
+                <div class="prof-actions-grid">
+                    <button type="button" class="duo-sec-btn" onclick="editProfileName()">✏️ Edit Name</button>
+                    <button type="button" class="duo-sec-btn" onclick="cycleProfileAvatar()">🎨 Change Avatar</button>
+                </div>
+            </div>
+
+            <div class="prof-stats-grid">
+                <div class="prof-stat-box">
+                    <div class="prof-stat-val" id="prof-stat-streak">1d</div>
+                    <div class="prof-stat-lbl">🔥 Streak</div>
+                </div>
+                <div class="prof-stat-box">
+                    <div class="prof-stat-val" id="prof-stat-xp">50</div>
+                    <div class="prof-stat-lbl">⚡ Total XP</div>
+                </div>
+                <div class="prof-stat-box">
+                    <div class="prof-stat-val" id="prof-stat-done">0/1850</div>
+                    <div class="prof-stat-lbl">🏆 Lessons</div>
+                </div>
+            </div>
+
+            <div class="account-card">
+                <h3 style="margin-bottom:14px;font-size:16px;font-weight:900;">📊 All 10 Courses Progress</h3>
+                <div id="prof-course-progress"></div>
+            </div>
+
+            <div class="account-card">
+                <h3 style="margin-bottom:6px;font-size:16px;font-weight:900;">💾 Backup & Account</h3>
+                <div class="prof-actions-grid">
+                    <button type="button" class="duo-sec-btn" onclick="exportAccountBackup()">📤 Export JSON</button>
+                    <button type="button" class="duo-sec-btn" onclick="triggerImportBackup()">📥 Restore JSON</button>
+                    <button type="button" class="duo-danger-btn" onclick="resetCurrentProgress()">🔄 Reset Progress</button>
+                    <button type="button" class="duo-danger-btn" onclick="logoutAccount()">🚪 Log Out</button>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- ================= BOTTOM NAVIGATION ================= -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home-screen')"><span class="nav-icon">🏠</span> Home</div>
+        <div class="nav-item" onclick="switchTab('lesson-screen')"><span class="nav-icon">📚</span> Lessons</div>
+        <div class="nav-item" onclick="openFreePractice()"><span class="nav-icon">💻</span> Practice</div>
+        <div class="nav-item" onclick="switchTab('questions-screen')"><span class="nav-icon">💬</span> Questions</div>
+        <div class="nav-item" onclick="switchTab('account-screen')"><span class="nav-icon">👤</span> Profile</div>
+    </div>
+
+    <script src="roadmap.js" defer></script>
+    <script src="python_hi.js" defer></script>
+    <script src="python_en.js" defer></script>
+    <script src="python_challenges.js" defer></script>
+    <script src="data/pythonBasic200.js" defer></script>
+    <script src="data/pythonInter200.js" defer></script>
+    <script src="data/pythonAdv200.js" defer></script>
+    <script src="data/pythonProj200.js" defer></script>
+    <script src="data/javaBasic200.js" defer></script>
+    <script src="data/javaInter200.js" defer></script>
+    <script src="data/javaAdv200.js" defer></script>
+    <script src="data/javaProj200.js" defer></script>
+    <script src="data/csharpBasicFull.js" defer></script>
+    <script src="data/csharpIntermediateFull.js" defer></script>
+    <script src="data/csharpAdvancedFull.js" defer></script>
+    <script src="data/csharpProjectsFull.js" defer></script>
+    <script src="data/cppBasicFull.js" defer></script>
+    <script src="data/cppIntermediateFull.js" defer></script>
+    <script src="data/cppAdvancedFull.js" defer></script>
+    <script src="data/cppProjectsFull.js" defer></script>
+    <script src="data/kotlinBasicFull.js" defer></script>
+    <script src="data/kotlinIntermediateFull.js" defer></script>
+    <script src="data/kotlinAdvancedFull.js" defer></script>
+    <script src="data/kotlinProjectsFull.js" defer></script>
+    <script src="data/linuxBasicFull.js" defer></script>
+    <script src="data/linuxIntermediateFull.js" defer></script>
+    <script src="data/linuxAdvancedFull.js" defer></script>
+    <script src="data/linuxProjectsFull.js" defer></script>
+    <script src="data/shellBasicFull.js" defer></script>
+    <script src="data/shellIntermediateFull.js" defer></script>
+    <script src="data/shellAdvancedFull.js" defer></script>
+    <script src="data/shellProjectsFull.js" defer></script>
+    <script src="data/termuxBasicFull.js" defer></script>
+    <script src="data/termuxIntermediateFull.js" defer></script>
+    <script src="data/termuxAdvancedFull.js" defer></script>
+    <script src="data/termuxProjectsFull.js" defer></script>
+    <script src="data/networkingBasicFull.js" defer></script>
+    <script src="data/networkingIntermediateFull.js" defer></script>
+    <script src="data/networkingAdvancedFull.js" defer></script>
+    <script src="data/networkingProjectsFull.js" defer></script>
+    <script src="data/iprouterBasicFull.js" defer></script>
+    <script src="data/iprouterIntermediateFull.js" defer></script>
+    <script src="data/iprouterAdvancedFull.js" defer></script>
+    <script src="data/iprouterProjectsFull.js" defer></script>
+    <script src="registry.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+    <script src="firebase-config.js" defer></script>
+    <script src="firebase-sync.js" defer></script>
+    <script src="account.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="settings.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <script src="progress.js" defer></script>
+    <script src="courses.js" defer></script>
+    <script src="lessons.js" defer></script>
+    <script src="terminal.js" defer></script>
+    <script src="editor.js" defer></script>
+    <script src="chat.js" defer></script>
+    <input type="file" id="backup-file-input" accept="application/json,.json" style="display:none;" onchange="handleImportBackupFile(event)">
+
+</body>
+</html>
